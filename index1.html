@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mkha FF Tool</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(270deg,#ff0066,#6600ff,#00ccff);
+background-size:600% 600%;
+animation:bg 15s linear infinite;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.menu{
+width:350px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:15px;
+}
+
+.title{
+text-align:center;
+color:white;
+font-size:22px;
+margin-bottom:15px;
+font-weight:bold;
+}
+
+.box{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.2);
+padding:12px;
+border-radius:10px;
+margin-bottom:12px;
+color:white;
+}
+
+.switch{
+position:relative;
+width:50px;
+height:25px;
+}
+
+.switch input{
+opacity:0;
+}
+
+.slider{
+position:absolute;
+cursor:pointer;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:#ccc;
+border-radius:25px;
+}
+
+.slider:before{
+content:"";
+position:absolute;
+height:20px;
+width:20px;
+left:3px;
+bottom:2px;
+background:white;
+border-radius:50%;
+transition:.3s;
+}
+
+input:checked + .slider{
+background:#4CAF50;
+}
+
+input:checked + .slider:before{
+transform:translateX(24px);
+}
+
+.range{
+background:rgba(255,255,255,0.2);
+padding:12px;
+border-radius:10px;
+color:white;
+}
+
+input[type=range]{
+width:100%;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.btn{
+flex:1;
+padding:10px;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.apply{
+background:#4CAF50;
+color:white;
+}
+
+.cancel{
+background:#ff4444;
+color:white;
+}
+
+.bottom{
+text-align:center;
+color:white;
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+
+<div class="title">Mkha FF Tool</div>
+
+<div class="box">
+Nhẹ tâm
+<label class="switch">
+<input type="checkbox" id="nhetam">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="box">
+Bám tâm
+<label class="switch">
+<input type="checkbox" id="bamtam">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="box">
+Đầm tâm
+<label class="switch">
+<input type="checkbox" id="damtam">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="range">
+Độ nhạy: <b id="text">105</b>
+<input type="range" id="sense" min="10" max="200" value="105">
+</div>
+
+<div class="buttons">
+
+<button class="btn apply" onclick="apply()">Áp dụng</button>
+
+<button class="btn cancel" onclick="cancel()">Hủy</button>
+
+</div>
+
+<div class="bottom">
+Đồ Chơi Tử Chiến By Mkha
+</div>
+
+</div>
+
+<script>
+
+let slider=document.getElementById("sense")
+let text=document.getElementById("text")
+
+let nhetam=document.getElementById("nhetam")
+let bamtam=document.getElementById("bamtam")
+let damtam=document.getElementById("damtam")
+
+slider.oninput=function(){
+text.innerText=this.value
+}
+
+function apply(){
+
+let config={
+nhetam:nhetam.checked,
+bamtam:bamtam.checked,
+damtam:damtam.checked,
+sense:slider.value
+}
+
+localStorage.setItem("mkha_config",JSON.stringify(config))
+
+alert("Đã áp dụng!")
+
+}
+
+function cancel(){
+
+localStorage.removeItem("mkha_config")
+
+nhetam.checked=false
+bamtam.checked=false
+damtam.checked=false
+
+slider.value=105
+text.innerText=105
+
+alert("Đã hủy!")
+
+}
+
+function load(){
+
+let data=localStorage.getItem("mkha_config")
+
+if(!data) return
+
+let cfg=JSON.parse(data)
+
+nhetam.checked=cfg.nhetam
+bamtam.checked=cfg.bamtam
+damtam.checked=cfg.damtam
+
+slider.value=cfg.sense
+text.innerText=cfg.sense
+
+}
+
+load()
+
+setInterval(()=>{
+
+let data=localStorage.getItem("mkha_config")
+
+if(!data) return
+
+let run=JSON.parse(data)
+
+if(run.nhetam){
+console.log("Nhẹ tâm đang chạy")
+}
+
+if(run.bamtam){
+console.log("Bám tâm đang chạy")
+}
+
+if(run.damtam){
+console.log("Đầm tâm đang chạy")
+}
+
+},4000)
+
+</script>
+
+</body>
+</html>
