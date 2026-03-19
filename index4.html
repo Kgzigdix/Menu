@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Proxy Free Fire X Mkha</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    width: 85%;
+    padding: 12px;
+    margin: 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Proxy Free Fire X Mkha</h2>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+    <input type="text" id="user" placeholder="User Name"><br>
+    <input type="password" id="pass" placeholder="Password"><br>
+    <button onclick="login()">Bắt đầu</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="container hidden">
+    <button onclick="backLogin()">⬅ Quay lại</button><br>
+
+    <input type="text" id="ip" placeholder="IP"><br>
+    <input type="text" id="port" placeholder="Port"><br>
+    <input type="text" id="uid" placeholder="UID"><br>
+
+    <button onclick="save()">Save</button>
+    <button onclick="goProxy()">Kiểm tra</button>
+</div>
+
+<!-- PROXY -->
+<div id="proxy" class="container hidden">
+    <button onclick="backHome()">⬅ Quay lại</button><br>
+
+    <p id="info"></p>
+
+    <button onclick="connect()" id="btnConnect">Kết nối</button>
+</div>
+
+<script>
+let IP="", PORT="", UID="";
+let running = false;
+
+function login(){
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if(u === "admin" && p === "1234"){
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("home").classList.remove("hidden");
+    } else {
+        alert("Bạn đã nhập sai key");
+    }
+}
+
+function backLogin(){
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+
+function save(){
+    IP = document.getElementById("ip").value;
+    PORT = document.getElementById("port").value;
+    UID = document.getElementById("uid").value;
+
+    alert("Bạn đã lưu thành công");
+}
+
+function goProxy(){
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("proxy").classList.remove("hidden");
+
+    document.getElementById("info").innerHTML =
+        "IP: " + IP + "<br>Port: " + PORT + "<br>UID: " + UID;
+}
+
+function backHome(){
+    document.getElementById("proxy").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+}
+
+function connect(){
+    if(!running){
+        running = true;
+        alert("Đã kết nối proxy đang chạy!");
+        document.getElementById("btnConnect").innerText = "Ngắt kết nối";
+    } else {
+        running = false;
+        alert("Proxy đã dừng");
+        document.getElementById("btnConnect").innerText = "Kết nối";
+    }
+}
+</script>
+
+</body>
+</html>
